@@ -34,8 +34,9 @@ const MENU_ITEMS = [
   { nameAr: 'التغذية العامة',         nameEn: 'General Feeding',            path: '/general-feeding',          roles: ['food_supplier', 'manager'] },
   { nameAr: 'تقارير التغذية العامة', nameEn: 'General Feeding Reports',    path: '/general-feeding-reports',  roles: ['food_supplier'] },
   { nameAr: 'المعلومات الشخصية ',        nameEn: 'personal information',       path: '/food-supplier-profile',    roles: ['food_supplier'] },
+    { nameAr: 'الصيدلية الزراعية',        nameEn: 'Agricultural Pharmacy',       path: '/pharmacy',    roles: ['vet'] },
 
-  // ─── الحضور والانصراف ────────────────────────────────────────
+   // ─── الحضور والانصراف ────────────────────────────────────────
   { nameAr: 'سجل الحضور والانصراف', nameEn: 'Attendance History', path: '/attendance-history', roles: ['employee', 'admin'] },
       { nameAr: 'سجل المهام', nameEn: 'Todo Tasks', path: '/todo-tasks', roles: ['employee'] },
 

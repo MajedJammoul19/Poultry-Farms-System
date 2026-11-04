@@ -52,6 +52,7 @@ import EmployeeCheckInGate from './components/EmployeeCheckInGate';
 import MortalityPage from './pages/vet/MortalityPage';
 import TodoPage from './pages/employee/TodoPage'
 import Chatbot from './components/Chatbot';
+import PharmacyPage from './pages/PharmacyPage';
 const AppToaster = () => {
   const { isDark } = useTheme();
   return (
@@ -135,6 +136,17 @@ function App() {
               </ProtectedRoute>
             } 
           />
+
+  <Route 
+            path="/pharmacy" 
+            element={
+              <ProtectedRoute allowedRoles={['vet']}>
+                <PharmacyPage />
+              </ProtectedRoute>
+            } 
+          />
+
+
 
 
 

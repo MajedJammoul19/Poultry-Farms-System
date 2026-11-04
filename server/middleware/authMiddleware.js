@@ -70,3 +70,13 @@ exports.checkPermission = (permission) => {
     }
   };
 };
+// Allow only specific roles, e.g. requireRole(['vet'])
+exports.requireRole = (roles) => (req, res, next) => {
+  if (!roles.includes(req.userRole)) {
+    return res.status(403).json({
+      success: false,
+      message: 'غير مسموح لك بالوصول لهذه الصفحة'
+    });
+  }
+  next();
+};

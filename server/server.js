@@ -19,18 +19,19 @@ const feedingPlanRoutes = require("./routes/feedingPlanRoutes")
 const pricingRoutes    = require("./routes/pricingRoutes")
 const dashboardRoutes  = require('./routes/dashboardRoutes');
 const attendanceRoutes = require("./routes/attendanceRoutes");
- const mortalityRoutes = require('./routes/mortality.routes');
+const mortalityRoutes = require('./routes/mortality.routes');
 const alertRoutes = require('./routes/alert.routes');
+const pharmacyRoutes = require('./routes/pharmacy.routes');
+const { seedMedicines } = require('./seeds/seedMedicines');   // ← added
 
 // Middleware
 app.use(cors());
 app.use(express.json()); // Transformation Request Body from JS to JSON
 
-
-
 // Connection with Database
 // async : Waiting to successful Connection
-const connectDB = async () => { 
+console.log('ANTHROPIC_API_KEY present:', !!process.env.ANTHROPIC_API_KEY);
+const connectDB = async () => {
   try {
     await mongoose.connect(MONGODB_URI);
     console.log('✅ Connected to MongoDB successfully');
@@ -39,7 +40,6 @@ const connectDB = async () => {
     process.exit(1);
   }
 };
-
 
 app.use(authRoutes)
 app.use(medicalExaminationRoutes);
@@ -53,11 +53,20 @@ app.use('/api/dashboard-data', require('./routes/dashboardRoutes'));
 app.use(attendanceRoutes);
 app.use('/api/mortality', mortalityRoutes);
 app.use('/api/alerts', alertRoutes);
+app.use('/api/pharmacy', pharmacyRoutes);
 
 // Running Server after Database Connection
 const startServer = async () => {
   await connectDB();
-  
+
+  // Seed pharmacy catalog on boot (idempotent — only inserts missing names)
+  try {
+    await seedMedicines();
+  } catch (err) {
+    console.error('⚠️  Medicine seed failed:', err.message);
+    console.error(err);   // full stack so validation errors are visible
+  }
+
   app.listen(PORT, () => {
     console.log(`\n--- Poultry System Backend ---`);
     console.log(`✅ Server: http://localhost:${PORT}`);
@@ -66,16 +75,13 @@ const startServer = async () => {
   });
 };
 
-
 startServer();
-
 
 // Processing errors unexpected
 process.on('unhandledRejection', (err) => {
   console.error('❌ Unhandled Rejection:', err);
   process.exit(1);
 });
-
 
 // Show information about Database after connection
 mongoose.connection.on('connected', () => {
